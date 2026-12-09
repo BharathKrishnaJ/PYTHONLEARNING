@@ -1,0 +1,20 @@
+class Solution(object):
+    def isAnagram(self, s, t):
+        freq={}
+        n=len(s)
+        n1=len(t)
+        if n!=n1:
+            print("False")
+       
+        for i in s:
+           freq[i]=freq.get(i,0)+1
+        for i in t:
+            if i not in freq:
+                return False
+            freq[i]-=1
+        return True
+
+q=Solution()
+s="silent"
+t="listen"
+print(q.isAnagram(s,t))

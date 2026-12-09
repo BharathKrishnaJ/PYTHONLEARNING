@@ -1,0 +1,33 @@
+class Solution:
+    def checkInclusion(self,str1,str2):
+        if len(str1) > len(str2):
+            return False
+
+        s1_count = {}
+        s2_count = {}
+
+        for i in range(len(str1)):
+            s1_count[str1[i]] = 1 + s1_count.get(str1[i], 0)
+            s2_count[str2[i]] = 1 + s2_count.get(str2[i], 0)
+
+        if s1_count == s2_count:
+            return True
+
+        left = 0
+        for right in range(len(str1), len(str2)):
+            s2_count[str2[right]] = 1 + s2_count.get(str2[right], 0)
+            s2_count[str2[left]] -= 1
+
+            if s2_count[str2[left]] == 0:
+                del s2_count[str2[left]]
+
+            left += 1
+
+            if s1_count == s2_count:
+                return True
+
+        return False
+s=Solution()
+str1="ab"
+str2="eidbaoooo"
+print(s.checkInclusion(str1,str2)) 

@@ -1,0 +1,18 @@
+class Solution():
+    def longsub(self,str):
+        
+        left=0
+        length=0
+        hashset=set()
+        for right in range(len(str)):
+           
+            while str[right] in hashset:
+               hashset.remove(str[left])
+               left+=1
+            hashset.add(str[right])
+            length=max(length,right-left+1)
+        return length
+s=Solution()
+str="abcabba"
+print(s.longsub(str)) 
+

@@ -1,0 +1,27 @@
+class Solution:
+    def checkInclusion(self,s1,s2):
+        if len(s1) > len(s2):
+            return False
+
+        s1count = [0]*26
+        wincount = [0]*26
+        n1=len(s1)
+        n2=len(s2)
+        for i in range(n1):
+            s1count[ord(s1[i])-ord('a')]+=1
+            wincount[ord(s2[i])-ord('a')]+=1
+        if s1count==wincount:
+            return True
+        for right in range(n1,n2):
+            wincount[ord(s2[right])-ord('a')]+=1
+            left=right-n1
+            wincount[ord(s2[left])-ord('a')]-=1
+            if s1count==wincount:
+                return True
+        return False
+s=Solution()
+str1="ab"
+str2="eidbaoooo"
+print(s.checkInclusion(str1,str2)) 
+
+
